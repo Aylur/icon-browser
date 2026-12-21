@@ -59,13 +59,27 @@ custom_target(
 configure_file(
   input: 'data/in.desktop',
   output: app_id + '.desktop',
-  configuration: {'EXEC': bindir / meson.project_name()},
+  configuration: {
+    'EXEC': bindir / meson.project_name(),
+    'ICON': app_id,
+  },
   install: true,
   install_dir: datadir / 'applications',
+)
+
+# app icons
+install_data(
+  'data/icons/hicolor/scalable/apps' / app_id + '.svg',
+  install_dir: datadir / 'icons/hicolor/scalable/apps',
+)
+install_data(
+  'data/icons/hicolor/symbolic/apps' / app_id + '-symbolic.svg',
+  install_dir: datadir / 'icons/hicolor/symbolic/apps',
 )
 
 # post install
 import('gnome').post_install(
   glib_compile_schemas: true,
+  gtk_update_icon_cache: true,
   update_desktop_database: true,
 )

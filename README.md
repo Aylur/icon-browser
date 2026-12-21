@@ -26,4 +26,4 @@ meson install -C build
 - [x] preferences page
 - [ ] preset categories similar to
       [icon-library](https://gitlab.gnome.org/World/design/icon-library)
-- [ ] add desktop icon
+- [x] add desktop icon

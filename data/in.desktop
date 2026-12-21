@@ -6,5 +6,5 @@ Exec=@EXEC@
 Terminal=false
 Categories=Utility;GTK;
 Keywords=Icon;Library;Icons;Symbolic;GTK;
-Icon=application-x-executable
+Icon=@ICON@
 StartupNotify=true
