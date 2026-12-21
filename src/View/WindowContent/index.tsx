@@ -91,27 +91,15 @@ export default function WindowContent() {
       <Adw.ToastOverlay ref={(self) => (toasts = self)}>
         <Gtk.Stack visibleChildName={stackChild}>
           <Adw.Bin slot="named" name={Page.SEARCH}>
-            <Gtk.ScrolledWindow
-              vexpand
-              hscrollbarPolicy={Gtk.PolicyType.NEVER}
-              vscrollbarPolicy={Gtk.PolicyType.AUTOMATIC}
-            >
-              <IconGrid
-                model={allIcons}
-                onActivated={onSelect}
-                onSelected={setSelectedIcon}
-              />
-            </Gtk.ScrolledWindow>
+            <IconGrid
+              model={allIcons}
+              onActivated={onSelect}
+              onSelected={setSelectedIcon}
+            />
           </Adw.Bin>
-          <Gtk.ScrolledWindow
-            slot="named"
-            name={Page.GRID}
-            vexpand
-            hscrollbarPolicy={Gtk.PolicyType.NEVER}
-            vscrollbarPolicy={Gtk.PolicyType.AUTOMATIC}
-          >
+          <Adw.Bin slot="named" name={Page.GRID}>
             <IconGrid model={list} onActivated={onSelect} onSelected={setSelectedIcon} />
-          </Gtk.ScrolledWindow>
+          </Adw.Bin>
           <Adw.StatusPage
             slot="named"
             name={Page.NOT_FOUND}

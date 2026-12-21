@@ -24,7 +24,7 @@ export default function PreferencesPage() {
       <Adw.PreferencesGroup>
         <Adw.SpinRow title={t("Icon Size")} subtitle={t("Size of the icons in the grid")}>
           <Gtk.Adjustment
-            lower={8}
+            lower={32}
             upper={128}
             stepIncrement={1}
             pageIncrement={4}
