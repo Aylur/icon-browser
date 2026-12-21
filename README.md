@@ -19,11 +19,3 @@ pnpm install
 meson setup build
 meson install -C build
 ```
-
-## TODO
-
-- [ ] fuzzy query
-- [x] preferences page
-- [ ] preset categories similar to
-      [icon-library](https://gitlab.gnome.org/World/design/icon-library)
-- [x] add desktop icon

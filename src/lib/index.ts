@@ -3,6 +3,7 @@ import Gdk from "gi://Gdk?version=4.0"
 import Gio from "gi://Gio?version=2.0"
 import GLib from "gi://GLib?version=2.0"
 import Gtk from "gi://Gtk?version=4.0"
+import fuzzysort from "fuzzysort"
 
 function getTheme() {
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -49,15 +50,17 @@ export function getThemeNames() {
 export function iconList(search?: string): Gio.ListModel<Gtk.StringObject> {
   const symbolic = App.settings.colored()
 
-  const items = getTheme()
-    .iconNames.filter((name) => name.includes(search ?? ""))
-    .filter((name) => {
-      if (symbolic === "symbolic-only") return name.endsWith("-symbolic")
-      if (symbolic === "colored-only") return !name.endsWith("-symbolic")
-      return true
-    })
-    .sort()
-    .map((s) => Gtk.StringObject.new(s))
+  const names = getTheme().iconNames.filter((name) => {
+    if (symbolic === "symbolic-only") return name.endsWith("-symbolic")
+    if (symbolic === "colored-only") return !name.endsWith("-symbolic")
+    return true
+  })
+
+  const matches = search
+    ? fuzzysort.go(search, names, { threshold: 0, limit: Infinity }).map((r) => r.target)
+    : names.sort()
+
+  const items = matches.map((s) => Gtk.StringObject.new(s))
 
   const list = Gio.ListStore.new(Gtk.StringObject)
   for (const item of items) {

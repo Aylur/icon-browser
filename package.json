@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@gnim-js/gtk4": "2.1.1",
+    "fuzzysort": "4.1.0",
     "gnim": "2.2.1"
   }
 }
