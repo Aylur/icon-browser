@@ -43,20 +43,18 @@ export default function IconDetailsDialog(props: {
             </Gtk.Box>
             <Gtk.Button
               class="pill"
+              label={t("Copy Icon Name")}
               halign={Gtk.Align.CENTER}
               widthRequest={200}
               onClicked={() => onCopyName(iconName())}
-            >
-              {t("Copy Icon Name")}
-            </Gtk.Button>
+            />
             <Gtk.Button
               class="pill"
+              label={t("Save As…")}
               halign={Gtk.Align.CENTER}
               widthRequest={200}
               onClicked={() => onCopyFile(iconName())}
-            >
-              {t("Save As...")}
-            </Gtk.Button>
+            />
           </Gtk.Box>
         </Adw.ToolbarView>
       </Adw.Dialog>

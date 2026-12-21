@@ -54,7 +54,7 @@
             pname = "pnpm-deps";
             src = ./.;
             fetcherVersion = 4;
-            hash = "sha256-k0EdAz9tsHYT4dxTeBj6IdrdDyQEN/YzLyKRluaKjm8=";
+            hash = "sha256-zm9Y+KabwolHNARbKQ+f5Lt910kImc15YqC05iz0Al4=";
           };
 
           nativeBuildInputs = [

@@ -22,6 +22,7 @@ custom_target(
     gnim,
     'bundle',
     root / 'src' / 'main.tsx',
+    '-i', root / 'data' / 'icons',
     '--id', app_id,
   ],
   install: true,

@@ -1,10 +1,10 @@
 import { copyIconFile, copyToClipboard, iconList } from "#/lib"
 import App from "#/main"
 import Adw from "gi://Adw?version=1"
-import Gio from "gi://Gio?version=2.0"
 import GLib from "gi://GLib?version=2.0"
 import Gtk from "gi://Gtk?version=4.0"
-import { computed, createState, effect } from "gnim"
+import { computed, createState } from "gnim"
+import HeaderBar from "./HeaderBar"
 import IconDetailsDialog from "./IconDetailsDialog"
 import IconGrid from "./IconGrid"
 
@@ -18,29 +18,16 @@ export default function WindowContent() {
   const t = App.gettext
   const settings = App.settings
 
-  let entry: Gtk.SearchEntry
   let toasts: Adw.ToastOverlay
   let dialog: Adw.Dialog
 
   const [search, setSearch] = createState("")
   const [stackChild, setStackChild] = createState(Page.SEARCH)
   const [selectedIcon, setSelectedIcon] = createState("")
+
   const hasSelectedIcon = computed(() => !!selectedIcon())
   const allIcons = computed(() => iconList())
   const list = computed(() => iconList(search()))
-
-  const menu = [
-    [t("Settings"), "app.preferences", "copy-symbolic"],
-    [t("About"), "app.about", "copy-symbolic"],
-  ]
-
-  function buildMenu(self: Gio.Menu) {
-    for (const [label, action, icon] of menu) {
-      const item = Gio.MenuItem.new(label, action)
-      item.set_icon(Gio.Icon.new_for_string(icon))
-      self.append_item(item)
-    }
-  }
 
   function onSearch(entry: Gtk.SearchEntry) {
     entry.grab_focus()
@@ -89,32 +76,18 @@ export default function WindowContent() {
     }
   }
 
-  effect(() => {
-    entry.set_key_capture_widget(App.window)
-  })
-
   return (
-    <>
+    <Adw.ToolbarView
+      topBarStyle={Adw.ToolbarStyle.RAISED}
+      bottomBarStyle={Adw.ToolbarStyle.RAISED}
+    >
       <IconDetailsDialog
         onCopyName={copyName}
         onCopyFile={copyFile}
         iconName={selectedIcon}
         ref={(ref) => (dialog = ref)}
       />
-      <Adw.HeaderBar slot="top" centeringPolicy={Adw.CenteringPolicy.STRICT}>
-        <Adw.Clamp slot="title" tighteningThreshold={400} hexpand>
-          <Gtk.SearchEntry
-            ref={(self) => (entry = self)}
-            searchDelay={200}
-            placeholderText={t("Search for icons by name")}
-            onSearchChanged={onSearch}
-            onSearchStarted={(self) => self.grab_focus()}
-          />
-        </Adw.Clamp>
-        <Gtk.MenuButton slot="end" iconName="open-menu-symbolic">
-          <Gio.Menu ref={buildMenu} />
-        </Gtk.MenuButton>
-      </Adw.HeaderBar>
+      <HeaderBar onSearch={onSearch} />
       <Adw.ToastOverlay ref={(self) => (toasts = self)}>
         <Gtk.Stack visibleChildName={stackChild}>
           <Adw.Bin slot="named" name={Page.SEARCH}>
@@ -160,6 +133,6 @@ export default function WindowContent() {
         <Gtk.Image iconName={selectedIcon} pixelSize={24} />
         <Gtk.Label label={selectedIcon} selectable />
       </Gtk.Box>
-    </>
+    </Adw.ToolbarView>
   )
 }

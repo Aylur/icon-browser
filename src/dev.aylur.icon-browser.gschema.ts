@@ -6,6 +6,8 @@ const symbolic = new Enum("dev.aylur.icon-browser.symbolic", [
   "colored-only",
 ])
 
+export type Symbolic = (typeof symbolic)["nicks"]
+
 const selectBehavior = new Enum("dev.aylur.icon-browser.select-behavior", [
   "copy-name",
   "copy-file",
