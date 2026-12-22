@@ -1,2 +1,3 @@
 minimumReleaseAgeExclude:
   - gnim
+  - "@gnim-js"

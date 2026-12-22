@@ -13,7 +13,7 @@ import View from "./View"
 @register
 export default class App extends Adw.Application {
   static instance: App
-  static gettext = createDomain("dev.aylur.icon-themes")
+  static gettext = createDomain("dev.aylur.icon-browser")
   static settings = createSettings(schema)
   static isDev = !!GLib.getenv("GNIM_DEV")
   static window: Adw.ApplicationWindow
@@ -21,6 +21,7 @@ export default class App extends Adw.Application {
   static about: Adw.AboutDialog
 
   override vfunc_constructed(): void {
+    super.vfunc_constructed()
     this.setAction("about", this.showAbout)
     this.setAction("preferences", this.showSettings)
     this.set_accels_for_action("app.preferences", ["<Control>comma"])
@@ -57,7 +58,7 @@ export default class App extends Adw.Application {
   GLib.set_application_name(t("Icon Browser"))
 
   App.instance = new App({
-    applicationId: "dev.aylur.icon-themes",
+    applicationId: "dev.aylur.icon-browser",
     flags: Gio.ApplicationFlags.DEFAULT_FLAGS,
   })
 

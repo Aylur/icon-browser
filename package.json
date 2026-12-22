@@ -17,15 +17,15 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.6.0",
+    "eslint": "^10.17.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.62.1"
+    "typescript-eslint": "^8.76.0"
   },
   "scripts": {
     "lint": "ESLINT_FLAGS=\"unstable_native_nodejs_ts_config\" eslint . --fix",
     "typecheck": "tsc",
     "types": "gnim types -i Gtk-3.0 -i Gdk-3.0",
-    "dev": "gnim dev src/main.ts",
+    "dev": "gnim dev --id dev.aylur.icon-browser src/main.ts",
     "build": "meson setup build --wipe --prefix \"$(pwd)/dist\" ; meson install -C build"
   },
   "prettier": {
@@ -34,8 +34,8 @@
     "printWidth": 90
   },
   "dependencies": {
-    "@gnim-js/gtk4": "2.1.1",
+    "@gnim-js/gtk4": "2.1.2",
     "fuzzysort": "4.1.0",
-    "gnim": "2.2.1"
+    "gnim": "2.2.2"
   }
 }

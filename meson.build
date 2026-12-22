@@ -21,7 +21,7 @@ custom_target(
   command: [
     gnim,
     'bundle',
-    root / 'src' / 'main.tsx',
+    root / 'src' / 'main.ts',
     '-i', root / 'data' / 'icons',
     '--id', app_id,
   ],
